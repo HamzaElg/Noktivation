@@ -1,0 +1,505 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+    color: #222;
+    background-color: #f9f9f9;
+}
+
+/* Header */
+header {
+    background: linear-gradient(90deg, #9242C7,     rgba(253, 29, 29, 1) 50%, #FCB045);
+    color: white;
+    padding: 2rem 1rem;
+    text-align: center;
+    height: 218px;
+    position:fixed;
+    width: 100%;
+    top:0;
+    z-index: 100;    
+}
+
+.header-logo {
+    font-size: 3.8rem;
+    font-weight: 700;
+}
+
+main{
+    padding-top: 218px;
+}
+/* Nav */
+nav {
+    margin-top: 1.5rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 1.8rem;
+    font-size: 1.2rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: #575756;
+    transition: width 0.3s ease;
+}
+
+nav a:hover {
+    color: #575756;
+}
+nav a:hover::after {
+    width: 100%;
+}
+
+/* SLIDER CONTAINER */
+.hero-slider {
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* SLIDER TRACK */
+.slider-track {
+  display: flex;
+  height: 100%;
+  animation: slide 12s infinite ease-in-out;
+}
+
+/* IMAGES */
+.slider-track img {
+  height: 100%;
+  width: 100vw;         /* 🔑 full viewport width */
+  object-fit: contain; /* 🔑 show full image */
+  flex-shrink: 0;      /* 🔑 prevent resizing */
+}
+
+/* SLIDE ANIMATION */
+@keyframes slide {
+  0%   { transform: translateX(0); }
+  30%  { transform: translateX(0); }
+
+  35%  { transform: translateX(-100vw); }
+  65%  { transform: translateX(-100vw); }
+
+  70%  { transform: translateX(-200vw); }
+  100% { transform: translateX(-200vw); }
+}
+/* --- Quick Links Container --- */
+.quick-links {
+    display: grid;
+    /* This creates 3 equal columns that stack automatically on mobile */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Individual Cards --- */
+.link-card {
+    /* Layout & Size */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centers content vertically */
+    align-items: center;     /* Centers content horizontally */
+    min-height: 380px;       /* Forces the "tall" look you wanted */
+    padding: 2rem;
+    
+    /* Visual Style */
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    
+    /* Link Reset */
+    text-decoration: none;
+    color: #333;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* --- Hover Effects --- */
+.link-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+    border-color: #eee;
+}
+
+/* --- Typography & Icons --- */
+.link-card .icon {
+    font-size: 4rem; /* Big icon size */
+    margin-bottom: 1.2rem;
+    transition: filter 0.3s ease;
+}
+
+
+.link-card h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
+}
+
+.link-card p {
+    font-size: 1.1rem;
+    color: #666;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+/* --- Call to Action (The "->") --- */
+.cta {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #2d5a27; /* A nice green for Noktivation */
+    opacity: 0;     /* Hidden by default */
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.link-card:hover .cta {
+    opacity: 1;     /* Visible on hover */
+    transform: translateY(0);
+}
+
+/* Why noktivation
+/* --- Section Container --- */
+#why-noktivation {
+    background: #fffcf9; /* Very subtle warm white background */
+    padding: 4rem 1.5rem;
+}
+
+#why-noktivation h2 {
+    text-align: center;
+    font-size: 2.8rem;
+    margin-bottom: 3rem;
+    font-weight: 800;
+}
+
+/* --- Card Base Styles --- */
+.feature-card {
+    display: flex;        /* Puts icon next to text */
+    align-items: flex-start;
+    max-width: 950px;
+    margin: 0 auto 1.5rem; /* Spacing between cards */
+    padding: 2rem;
+    border-radius: 20px;   /* Big rounded corners */
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.02); /* Very subtle border */
+}
+
+.feature-card:hover {
+    transform: translateY(-5px); /* Gentle lift on hover */
+}
+
+/* --- The White Icon Circle --- */
+.icon-box {
+    background: #ffffff;
+    min-width: 60px;
+    height: 60px;
+    border-radius: 50%; /* Makes it a perfect circle */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-right: 1.5rem; /* Space between icon and text */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* --- Typography --- */
+.content h3 {
+    font-size: 1.25rem;
+    margin: 0;
+    color: #222;
+    font-weight: 700;
+}
+
+.content .subtitle {
+    display: block;
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.content p {
+    margin: 0;
+    line-height: 1.6;
+    color: #444;
+    font-size: 1.2rem;
+}
+
+/* --- THE PASTEL GRADIENTS --- */
+
+/* 1. Laughter (Orange/Peach Gradient) */
+.feature-card.laugh {
+    background: linear-gradient(135deg, #fff0e3 0%, #ffe0b2 100%);
+}
+.feature-card.laugh .subtitle { color: #d87c28; } /* Matching text color */
+
+/* 2. Reading (Mint/Green Gradient) */
+.feature-card.read {
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+}
+.feature-card.read .subtitle { color: #388e3c; }
+
+/* 3. Spiritual (Soft Pink Gradient) */
+.feature-card.spirit {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+}
+.feature-card.spirit .subtitle { color: #c2185b; }
+
+
+/* --- Contact Section Layout --- */
+#contact-us {
+    background-color: #f9f9f9; /* Light grey background to separate from white sections */
+    padding: 5rem 1.5rem;
+}
+
+.contact-container {
+    max-width: 600px; /* Keeps the form readable and not too wide */
+    margin: 0 auto;
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* Soft premium shadow */
+}
+
+#contact-us h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+}
+
+#contact-us p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 2.5rem;
+}
+
+/* --- Form Elements --- */
+.form-group {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #444;
+    font-size: 0.95rem;
+}
+
+/* Common style for all inputs and textarea */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+    padding: 0.8rem 1rem;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+}
+
+/* Focus Effect: When user clicks inside */
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2d5a27; /* Noktivation Green brand color */
+    background-color: #fcfcfc;
+}
+
+/* --- Submit Button --- */
+.submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background-color: #2d5a27; /* Main Brand Color */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s;
+    margin-top: 1rem;
+}
+
+.submit-btn:hover {
+    background-color: #1e3c1a; /* Darker green on hover */
+    transform: translateY(-2px); /* Slight lift */
+}
+
+/* --- Main Layout --- */
+.joke-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh; /* Takes up most of the screen */
+    text-align: center;
+}
+
+.page-title {
+    font-size: 3rem;
+    margin: 2rem;
+    color: #444;
+}
+
+/* --- THE JOKE CARD --- */
+.joke-card {
+    position: relative;
+    width: 100%;
+    max-width: 400px; /* Limits width like a phone card */
+    min-height: 400px;
+    background: linear-gradient(135deg, #ff9800 0%, #ffc107 100%); /* Orange Gradient */
+    border-radius: 30px; /* Very round corners */
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 20px 50px rgba(255, 152, 0, 0.3); /* Orange glow shadow */
+    color: white;
+    overflow: hidden; /* Clips the watermark */
+}
+
+.joke-text {
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.6;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    z-index: 2; /* Ensures text is above watermark */
+}
+
+/* The faint emoji in the corner */
+.watermark-icon {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 8rem;
+    opacity: 0.2;
+    transform: rotate(15deg);
+    z-index: 1;
+}
+
+/* The small tag at bottom left */
+.card-tag {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.3);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    backdrop-filter: blur(5px);
+}
+
+/* --- Action Buttons (Skip, Heart, Share) --- */
+.joke-actions {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.action-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    background: white;
+    font-size: 1.5rem;
+    color: #888;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy effect */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* The Heart Button (Middle) is usually bigger */
+.action-btn.love {
+    width: 75px;
+    height: 75px;
+    font-size: 2rem;
+    color: #ff4081; /* Pink heart */
+    box-shadow: 0 15px 30px rgba(255, 64, 129, 0.2);
+}
+
+.action-btn:hover {
+    transform: translateY(-5px) scale(1.1);
+}
+
+/* Active "Liked" state */
+.action-btn.love.liked {
+    background: #ff4081;
+    color: white;
+}
+
+
+/* --- Bottom "Share Your Joke" Button --- */
+.bottom-action-container {
+    width: 100%;
+    padding: 1rem 2rem 3rem;
+    display: flex;
+    justify-content: center;
+}
+
+.submit-joke-btn {
+    width: 100%;
+    max-width: 600px;
+    padding: 1.2rem;
+    background-color: #f57c00; /* Darker Orange */
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(245, 124, 0, 0.3);
+    transition: transform 0.2s;
+}
+
+.submit-joke-btn:hover {
+    transform: translateY(-2px);
+    background-color: #ef6c00;
+}
+
+/* Footer*/
+footer {
+    background: #222;
+    color: #ccc;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+footer p {
+    font-size: 1.2rem;
+}

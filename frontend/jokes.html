@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noktivation - Jokes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1 class="header-logo">Noktivation</h1>
+        <nav>
+            <ul>
+                <li><a href="#jokes">Jokes</a></li>
+                <li><a href="#quotes">Quotes</a></li>
+                <li><a href="#quran">Quran</a></li>
+                <li><a href="index.html#why-noktivation">Why Noktivation</a></li>
+                <li><a href="index.html#contact-us">Contact us</a></li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <main class="joke-container">
+        <h1 class="page-title">Jokes</h1>
+
+        <article class="joke-card" id="current-joke">
+            <div class="watermark-icon">😂</div> 
+            <p class="joke-text">
+                A guy asked his friend: <br>
+                "Why doesn't the butterfly cry?" <br>
+                He said: "Because it has no eyes." <br>
+                He replied: "Then why does it have legs?"
+            </p>
+            <span class="card-tag">😂 Joke</span>
+        </article>
+
+        <div class="joke-actions">
+            <button class="action-btn skip" onclick="alert('Next joke coming soon!')">
+                <i class="fa-solid fa-forward-step"></i>
+            </button>
+            
+            <button class="action-btn love" onclick="this.classList.toggle('liked')">
+                <i class="fa-solid fa-heart"></i>
+            </button>
+
+            <button class="action-btn share" onclick="shareJoke()">
+                <i class="fa-solid fa-share-nodes"></i>
+            </button>
+        </div>
+
+
+    </main>
+
+    <div class="bottom-action-container">
+        <button class="submit-joke-btn">
+            <i class="fa-solid fa-paper-plane"></i> Share with us your joke.
+        </button>
+    </div>
+
+    <footer>
+        <div class="footer">
+            <p>&copy; 2026 Noktivation. Built for your well-being!</p>
+            <p>Made with ❤️</p>
+        </div>
+    </footer>
+
+    <script>
+        function shareJoke() {
+            const jokeText = document.querySelector('.joke-text').innerText;
+            
+            // Check if the browser supports the native Share API (Mobile friendly)
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Noktivation Joke',
+                    text: jokeText,
+                    url: window.location.href
+                }).catch(console.error);
+            } else {
+                // Fallback: Copy to clipboard or open WhatsApp directly
+                // Here we open WhatsApp
+                const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(jokeText + " - via Noktivation")}`;
+                window.open(whatsappUrl, '_blank');
+            }
+        }
+    </script>
+</body>
+</html>

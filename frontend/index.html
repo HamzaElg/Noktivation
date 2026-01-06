@@ -1,46 +1,151 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Noktivation</title>
 </head>
 <body>
     <header>
-        <div class="header-opt">
+        <h1 class="header-logo">Noktivation</h1>
+        <nav>
             <ul>
-                <li>نكات</li>
-                <li>تحفيز</li>
-                <li>آيات من القرآن</li>
-            </ul>
-        </div>
-    </header>
-    <main>
-        <article>
-            <div class="main-container">
-                <div class="main-container-title">
-                    <!-- This is a placeholder I will make it dynamic -->
-                    Jokes
-                </div>
-                <div class="main-container-content">
-                    <!-- This is a placeholder I it should be the content -->
-                    <p>Why don't scientists trust atoms? Because they make up everything!</p>
-                </div>
-                <div class="main-container-buttons">
-                    <div class="main-container-share">
-                        <img src="" alt="">
-                    </div>
-                    <div class="main-container-next">
+                <li><a href="jokes.html">Jokes</a></li>
+                <li><a href="#quotes">Quotes</a></li>
+                <li><a href="#quran">Quran</a></li>
+                <li><a href="#why-noktivation">Why Noktivation</a></li>
+                <li><a href="#contact-us">Contact us</a></li>
 
-                    </div>
-                </div>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Here we have the slide show of images -->
+        <section class="hero-slider">
+            <div class="slider-track">
+                <img src="jokes.png" alt="Jokes">
+                <img src="quotes.png" alt="Quotes">
+                <img src="quran.png" alt="Quran">
             </div>
-        </article>
-        
+        </section>
+        <section class="quick-links">
+            <a href="jokes.html" class="link-card" id="card-jokes">
+                <div class="icon">😂</div>
+                <h3>Explore Jokes</h3>
+                <p>Your daily dose of laughter.</p>
+                <span class="cta">Start Laughing &rarr;</span>
+            </a>
+
+            <a href="quotes.html" class="link-card" id="card-quotes">
+                <div class="icon">✨</div>
+                <h3>Inspirational Quotes</h3>
+                <p>Wisdom to fuel your day.</p>
+                <span class="cta">Get Inspired &rarr;</span>
+            </a>
+
+            <a href="quran.html" class="link-card" id="card-quran">
+                <div class="icon">📖</div>
+                <h3>Quranic Verses</h3>
+                <p>Peace and clarity for the soul.</p>
+                <span class="cta">Read Now &rarr;</span>
+            </a>
+            </section>
+
+        <section id="why-noktivation">
+            <h2>Why Noktivation?</h2>
+            
+            <article class="feature-card laugh">
+                <div class="icon-box">&#128512;</div>
+                <div class="content">
+                    <h3>The Power of Laughter</h3>
+                    <span class="subtitle">Health Benefits</span>
+                    <p>Laughter is the best medicine! Studies confirm that laughing reduces stress, boosts immunity, and improves mood. One good laugh a day gives you positive energy.</p>
+                </div>
+            </article>
+
+            <article class="feature-card read">
+                <div class="icon-box">&#129504;</div>
+                <div class="content">
+                    <h3>Daily Reading Benefits</h3>
+                    <span class="subtitle">Mental Growth</span>
+                    <p>Daily reading develops the mind and expands horizons. Even 10 minutes a day improves focus, strengthens memory, and gives you new knowledge.</p>
+                </div>
+            </article>
+
+            <article class="feature-card spirit">
+                <div class="icon-box">&#10084;</div>
+                <div class="content">
+                    <h3>Spiritual Reflection</h3>
+                    <span class="subtitle">Inner Peace</span>
+                    <p>Reading the Quran and reflecting on verses brings tranquility and peace of mind. A few minutes daily with the Book of Allah changes your life for the better.</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="contact-us">
+            <div class="contact-container">
+                <h2>Contact Support</h2>
+                <p>Have a question or suggestion? We'd love to hear from you.</p>
+
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input 
+                        type="text" 
+                        id="full-name" 
+                        name="fullname" 
+                        placeholder="e.g. Hamza Bennani" 
+                        required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="name@example.com" 
+                        required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        placeholder="+212 600-000000" 
+                        pattern="[0-9+\s-]{10,15}"
+                        required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea 
+                        id="message" 
+                        name="message" 
+                        rows="5" 
+                        placeholder="Tell us how we can help..." 
+                        required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+            </section>
     </main>
     
     <footer>
-
+        <div class="footer">
+            <p>&copy; 2026 Noktivation. Built for your well-being!</p>
+            <p>Made with ❤️</p>
+        </div>
     </footer>
 </body>
 </html>
