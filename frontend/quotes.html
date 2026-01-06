@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noktivation - Quotes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@1,300;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1 class="header-logo">Noktivation</h1>
+        <nav>
+            <ul>
+                <li><a href="jokes.html" >Jokes</a></li>
+                <li><a href="quotes.html" class="active">Quotes</a></li>
+                <li><a href="quran.html">Quran</a></li>
+                <li><a href="index.html#why-noktivation">Why Noktivation</a></li>
+                <li><a href="index.html#contact-us">Contact us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="quote-container">
+        
+        <h1 class="page-title">Daily Wisdom </h1>
+
+        <article class="quote-card" id="current-quote">
+            <div class="watermark-icon">💡</div>
+            
+            <div class="quote-content">
+                <p class="quote-text">
+                    "The only way to do great work is to love what you do. If you haven't found it yet, keep looking. Don't settle."
+                </p>
+                <cite class="quote-author">— Steve Jobs</cite>
+            </div>
+        </article>
+
+        <div class="quote-actions">
+            <button class="action-btn skip" onclick="alert('Finding new wisdom...')">
+                <i class="fa-solid fa-forward-step"></i>
+            </button>
+            
+            <button class="action-btn love" onclick="this.classList.toggle('liked')">
+                <i class="fa-solid fa-heart"></i>
+            </button>
+
+            <button class="action-btn share" onclick="shareQuote()">
+                <i class="fa-solid fa-share-nodes"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <div class="bottom-action-container">
+        <button class="submit-quote-btn">
+            <i class="fa-solid fa-pen-nib"></i> Share with us your Favorite Quote
+        </button>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Noktivation. Built for your ambition.</p>
+    </footer>
+
+    <script>
+        function shareQuote() {
+            const quote = document.querySelector('.quote-text').innerText;
+            const author = document.querySelector('.quote-author').innerText;
+            const fullText = `${quote}\n\n${author}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Noktivation Quote',
+                    text: fullText,
+                    url: window.location.href
+                }).catch(console.error);
+            } else {
+                const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(fullText + " - via Noktivation")}`;
+                window.open(whatsappUrl, '_blank');
+            }
+        }
+    </script>
+</body>
+</html>

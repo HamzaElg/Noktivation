@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noktivation - Quran</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <h1 class="header-logo">Noktivation</h1>
+        <nav>
+            <ul>
+                <li><a href="jokes.html" >Jokes</a></li>
+                <li><a href="quotes.html">Quotes</a></li>
+                <li><a href="quran.html" class="active">Quran</a></li>
+                <li><a href="index.html#why-noktivation">Why Noktivation</a></li>
+                <li><a href="index.html#contact-us">Contact us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="verse-container">
+        <h1 class="page-title">Daily Verses</h1>
+
+        <article class="verse-card" id="current-verse">
+            <div class="watermark-icon">📖</div>
+            
+            <div class="verse-content">
+                <p class="verse-text">
+                    "For indeed, with hardship [will be] ease. <br>
+                    Indeed, with hardship [will be] ease."
+                </p>
+            </div>
+
+            <span class="card-tag">Surah Ash-Sharh [94:5-6]</span>
+        </article>
+
+        <div class="verse-actions">
+            <button class="action-btn skip" onclick="alert('Next verse loading...')">
+                <i class="fa-solid fa-forward-step"></i>
+            </button>
+            
+            <button class="action-btn love" onclick="this.classList.toggle('liked')">
+                <i class="fa-solid fa-heart"></i>
+            </button>
+
+            <button class="action-btn share" onclick="shareVerse()">
+                <i class="fa-solid fa-share-nodes"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <div class="bottom-action-container">
+        <button class="submit-verse-btn">
+            <i class="fa-solid fa-book-open"></i> Share with us a Beautiful Verse
+        </button>
+    </div>
+
+    <footer>
+        <div class="footer">
+            <p>&copy; 2026 Noktivation. Built for your well-being!</p>
+            <p>Made with ❤️</p>
+        </div>
+    </footer>
+
+    <script>
+        function shareVerse() {
+            // Get both Arabic and English text
+            const arabic = document.querySelector('.arabic-text').innerText;
+            const english = document.querySelector('.translation-text').innerText;
+            const fullText = `${arabic}\n\n${english}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Noktivation Verse',
+                    text: fullText,
+                    url: window.location.href
+                }).catch(console.error);
+            } else {
+                const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(fullText + " - via Noktivation")}`;
+                window.open(whatsappUrl, '_blank');
+            }
+        }
+    </script>
+</body>
+</html>

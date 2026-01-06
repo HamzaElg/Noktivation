@@ -88,9 +88,9 @@ nav a:hover::after {
 /* IMAGES */
 .slider-track img {
   height: 100%;
-  width: 100vw;         /* 🔑 full viewport width */
-  object-fit: contain; /* 🔑 show full image */
-  flex-shrink: 0;      /* 🔑 prevent resizing */
+  width: 100vw;         /*  full viewport width */
+  object-fit: contain; /*  show full image */
+  flex-shrink: 0;      /*  prevent resizing */
 }
 
 /* SLIDE ANIMATION */
@@ -356,6 +356,13 @@ textarea:focus {
 }
 
 /* --- Main Layout --- */
+
+nav ul li a.active {
+    color: #ff9800; /* Orange color for active link */
+    border-bottom: 2px solid #ff9800;
+    padding-bottom: 5px;
+}
+
 .joke-container {
     display: flex;
     flex-direction: column;
@@ -406,18 +413,6 @@ textarea:focus {
     opacity: 0.2;
     transform: rotate(15deg);
     z-index: 1;
-}
-
-/* The small tag at bottom left */
-.card-tag {
-    position: absolute;
-    bottom: 20px;
-    left: 20px;
-    background: rgba(255, 255, 255, 0.3);
-    padding: 5px 15px;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    backdrop-filter: blur(5px);
 }
 
 /* --- Action Buttons (Skip, Heart, Share) --- */
@@ -490,6 +485,236 @@ textarea:focus {
 .submit-joke-btn:hover {
     transform: translateY(-2px);
     background-color: #ef6c00;
+}
+
+
+/* --- Active Nav State for Quran --- */
+/* This overrides the orange color specifically for the Quran page if you want */
+body:has(.verse-container) nav ul li a.active {
+    color: #575756; 
+    border-bottom: 2px solid #575756;
+    padding-bottom: 5px;
+}
+
+/* --- Main Layout (Reusing Joke container logic) --- */
+.verse-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    text-align: center;
+}
+
+/* --- THE QURAN CARD (Green Pastel Gradient) --- */
+.verse-card {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    min-height: 400px; /* Slightly taller for Arabic + English */
+    
+    /* THE PASTEL GREEN GRADIENT */
+    /* Transitions from Soft Mint (#56ab2f) to a Calming Leaf Green (#a8e063) */
+    background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+    
+    border-radius: 30px;
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    /* Soft Green Shadow */
+    box-shadow: 0 20px 50px rgba(76, 175, 80, 0.3);
+    color: white;
+    overflow: hidden;
+}
+
+/* Typography for Verses */
+.verse-content {
+    z-index: 2;
+    width: 100%;
+}
+
+.verse-text {
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1.5;
+    font-style: italic;
+    opacity: 0.95;
+}
+
+/* Watermark Icon */
+.verse-card .watermark-icon {
+    position: absolute;
+    top: -10px;
+    left: -10px; /* Moved to left for variety */
+    font-size: 10rem;
+    opacity: 0.15;
+    transform: rotate(-15deg);
+    z-index: 1;
+}
+
+/* --- Button Colors for Quran Theme --- */
+.verse-actions {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+/* Hover effects for the action buttons in Green theme */
+.verse-actions .action-btn:hover {
+    color: #4CAF50; /* Icons turn green on hover */
+    transform: translateY(-5px) scale(1.1);
+}
+
+.verse-actions .action-btn.love.liked {
+    background: #ff4081; /* Heart stays pink/red */
+    color: white;
+}
+
+/* --- Bottom "Share Verse" Button --- */
+.submit-verse-btn {
+    width: 100%;
+    max-width: 600px;
+    padding: 1.2rem;
+    
+    /* Green Button Background */
+    background-color: #2e7d32; 
+    
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+    transition: transform 0.2s;
+}
+
+.submit-verse-btn:hover {
+    transform: translateY(-2px);
+    background-color: #1b5e20;
+}
+
+/* --- Active Nav State for Quotes --- */
+/* This overrides the color specifically for the Quotes page */
+body:has(.quote-container) nav ul li a.active {
+    color: #9c27b0; /* Purple active link */
+    border-bottom: 2px solid #9c27b0;
+}
+
+/* --- Main Layout --- */
+.quote-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    text-align: center;
+}
+
+/* --- THE QUOTE CARD (Purple Pastel Gradient) --- */
+.quote-card {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    min-height: 400px;
+    
+    /* THE PASTEL PURPLE GRADIENT */
+    /* Transitions from Soft Lavender to Deep Lilac */
+    background: linear-gradient(135deg, #d1c4e9 0%, #b39ddb 100%);
+    
+    border-radius: 30px;
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    /* Soft Purple Shadow */
+    box-shadow: 0 20px 50px rgba(156, 39, 176, 0.25);
+    color: white;
+    overflow: hidden;
+}
+
+/* Typography for Quotes */
+.quote-content {
+    z-index: 2;
+}
+
+.quote-text {
+    font-size: 1.5rem;
+    /* Using a serif font makes quotes look more "expensive" */
+    font-family: 'Merriweather', serif; 
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.quote-author {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.9;
+}
+
+/* Watermark Icon */
+.quote-card .watermark-icon {
+    position: absolute;
+    top: -20px;
+    left: 10px;
+    font-size: 9rem;
+    opacity: 0.15;
+    transform: rotate(10deg);
+    z-index: 1;
+}
+
+/* --- Button Colors for Quote Theme --- */
+.quote-actions {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+/* Hover effects for the action buttons in Purple theme */
+.quote-actions .action-btn:hover {
+    color: #9c27b0; /* Icons turn purple on hover */
+    transform: translateY(-5px) scale(1.1);
+}
+
+.quote-actions .action-btn.love.liked {
+    background: #e91e63; /* Heart turns deep pink */
+    color: white;
+}
+
+/* --- Bottom "Share Quote" Button --- */
+.submit-quote-btn {
+    width: 100%;
+    max-width: 600px;
+    padding: 1.2rem;
+    
+    /* Purple Button Background */
+    background-color: #7b1fa2; 
+    
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(123, 31, 162, 0.3);
+    transition: transform 0.2s;
+}
+
+.submit-quote-btn:hover {
+    transform: translateY(-2px);
+    background-color: #6a1b9a;
 }
 
 /* Footer*/
